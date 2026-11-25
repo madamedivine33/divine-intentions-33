@@ -1,0 +1,139 @@
+/* ==========================================================================
+   THE GOLDEN FRIDAY EXPERIENCE — campaign pop-up + announcement bar
+   Active Nov 25 – Nov 30, 2026 (11:59 PM Eastern). golden-friday.js removes
+   everything automatically after the deadline; nothing shows once it passes.
+   ========================================================================== */
+
+/* While the Golden Friday pop-up is open, the regular welcome pop-up waits. */
+html.gf-active #welcomePopup { display: none !important; }
+
+/* ── Announcement bar ── */
+.gf-bar {
+  display: block;
+  position: relative;
+  z-index: 201;
+  background: linear-gradient(90deg, #6B4A16 0%, #8C6421 22%, #B08A3E 50%, #8C6421 78%, #6B4A16 100%);
+  color: #FFF8E7;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(242, 194, 79, 0.55);
+}
+.gf-bar:hover, .gf-bar:focus-visible { color: #fff; background: linear-gradient(90deg, #5A3D10, #9A7230 50%, #5A3D10); }
+.gf-bar:focus-visible { outline: 2px solid #F2C24F; outline-offset: -4px; }
+.gf-bar .gf-sep { opacity: 0.7; margin: 0 0.6em; }
+.gf-bar .gf-cta { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+@media (max-width: 600px) {
+  .gf-bar { font-size: 0.62rem; letter-spacing: 0.1em; padding: 0.5rem 0.6rem; }
+  .gf-bar .gf-hide-sm { display: none; }
+}
+
+/* ── Pop-up ── */
+.gf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(44, 30, 12, 0.62);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+  animation: gfFade 0.35s ease;
+}
+.gf-overlay[hidden] { display: none; }
+.gf-dialog {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  max-width: min(560px, calc((100vh - 9.25rem) * 0.9139));
+  min-width: min(300px, 100%);
+  background: #FBF5E6;
+  border: 1px solid rgba(176, 138, 62, 0.8);
+  box-shadow: 0 24px 60px rgba(30, 20, 6, 0.45);
+  animation: gfRise 0.4s ease;
+}
+.gf-dialog:focus { outline: none; }
+.gf-flyer-link { display: block; line-height: 0; }
+.gf-flyer-link:focus-visible { outline: 3px solid #B08A3E; outline-offset: -3px; }
+.gf-flyer { display: block; width: 100%; height: auto; aspect-ratio: 1199 / 1312; }
+.gf-actions {
+  padding: 0.85rem 1rem 0.9rem;
+  text-align: center;
+  background: #FBF5E6;
+  border-top: 1px solid rgba(176, 138, 62, 0.45);
+}
+.gf-shop {
+  display: inline-block;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, #C9A25A 0%, #B08A3E 45%, #8C6421 100%);
+  color: #FFFCF4;
+  border: 1px solid #6B4A16;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-shadow: 0 1px 1px rgba(60, 40, 10, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.5), 0 3px 10px rgba(107, 74, 22, 0.25);
+  transition: filter 0.2s, transform 0.2s;
+}
+.gf-shop:hover { filter: brightness(1.08); transform: translateY(-1px); color: #fff; }
+.gf-shop:focus-visible { outline: 3px solid #6B4A16; outline-offset: 3px; }
+.gf-continue {
+  display: inline-block;
+  margin-top: 0.55rem;
+  background: none;
+  border: none;
+  padding: 0.3rem 0.5rem;
+  color: #6B4A16;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gf-continue:focus-visible { outline: 2px solid #B08A3E; outline-offset: 2px; }
+.gf-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 252, 244, 0.95);
+  border: 1px solid #B08A3E;
+  color: #3B2812;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(40, 26, 8, 0.3);
+}
+.gf-close:hover { background: #B08A3E; color: #fff; }
+.gf-close:focus-visible { outline: 3px solid #6B4A16; outline-offset: 2px; }
+.gf-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html.gf-lock, html.gf-lock body { overflow: hidden; }
+
+@keyframes gfFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gfRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gf-overlay, .gf-dialog { animation: none; }
+  .gf-shop { transition: none; }
+}
+@media (max-width: 480px) {
+  .gf-overlay { padding: 0.6rem; }
+  .gf-shop { font-size: 0.72rem; letter-spacing: 0.08em; padding: 0.8rem 0.6rem; }
+}
