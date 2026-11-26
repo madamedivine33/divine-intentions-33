@@ -54,7 +54,7 @@
   }
 
   function buildPopup() {
-    var base = (document.documentElement.getAttribute('data-gf-root') || '') + 'images/golden-friday/golden-friday-flyer';
+    var base = (document.documentElement.getAttribute('data-gf-root') || '') + 'images/golden-friday/golden-friday-flyer-v2';
     var lastFocus = document.activeElement;
 
     var overlay = document.createElement('div');
